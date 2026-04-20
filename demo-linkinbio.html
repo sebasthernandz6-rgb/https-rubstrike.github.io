@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link in Bio — Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #11111c;
+    --card: #18182a;
+    --border: #252538;
+    --accent: #e040fb;
+    --accent2: #00e5ff;
+    --white: #f0eeff;
+    --muted: #7070a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    display: flex; justify-content: center;
+    padding: 3rem 1rem 4rem;
+    overflow-x: hidden;
+  }
+
+  /* Orbs de fondo */
+  .orb {
+    position: fixed; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+  .orb1 { width: 400px; height: 400px; top: -100px; left: -100px; background: rgba(224,64,251,0.12); }
+  .orb2 { width: 350px; height: 350px; bottom: -80px; right: -80px; background: rgba(0,229,255,0.1); }
+
+  .container {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 420px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0;
+  }
+
+  /* AVATAR */
+  .avatar-wrap {
+    position: relative; margin-bottom: 1.2rem;
+    animation: floatIn 0.5s ease both;
+  }
+
+  @keyframes floatIn {
+    from { opacity:0; transform:translateY(-16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .avatar-ring {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    padding: 2px;
+    animation: spin 6s linear infinite;
+  }
+
+  @keyframes spin {
+    from { filter: hue-rotate(0deg); }
+    to   { filter: hue-rotate(360deg); }
+  }
+
+  .avatar-inner {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+  }
+
+  /* NOMBRE y BIO */
+  .name {
+    font-size: 1.5rem; font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+    text-align: center;
+    animation: floatIn 0.5s 0.1s ease both;
+  }
+
+  .handle {
+    font-size: 0.82rem; color: var(--accent);
+    letter-spacing: 0.05em; margin-bottom: 0.8rem;
+    text-align: center;
+    animation: floatIn 0.5s 0.15s ease both;
+  }
+
+  .bio {
+    font-size: 0.85rem; color: var(--muted);
+    line-height: 1.7; text-align: center;
+    max-width: 300px; margin-bottom: 1.5rem;
+    animation: floatIn 0.5s 0.2s ease both;
+  }
+
+  /* STATS */
+  .stats {
+    display: flex; gap: 2.5rem;
+    margin-bottom: 1.8rem;
+    animation: floatIn 0.5s 0.25s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-n {
+    font-size: 1.3rem; font-weight: 600;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-l { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.1rem; }
+
+  /* LINKS */
+  .links { width: 100%; display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .link-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    text-decoration: none; color: var(--white);
+    font-size: 0.88rem; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative; overflow: hidden;
+    animation: floatIn 0.5s ease both;
+  }
+
+  .link-item::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(224,64,251,0.06), rgba(0,229,255,0.06));
+    opacity: 0; transition: opacity 0.2s;
+  }
+
+  .link-item:hover { border-color: rgba(224,64,251,0.4); transform: translateY(-1px); }
+  .link-item:hover::before { opacity: 1; }
+  .link-item:active { transform: scale(0.98); }
+
+  .link-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+
+  .link-text { flex: 1; }
+  .link-title { font-weight: 500; font-size: 0.88rem; }
+  .link-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+
+  .link-arrow { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+  .link-item:hover .link-arrow { color: var(--accent); }
+
+  /* Sección categoría */
+  .section-divider {
+    width: 100%; text-align: left;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); padding: 0.8rem 0 0.4rem;
+    border-top: 1px solid var(--border); margin-top: 0.5rem;
+  }
+
+  /* Featured card */
+  .featured-card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    animation: floatIn 0.5s ease both;
+  }
+
+  .featured-card:hover { border-color: rgba(0,229,255,0.4); }
+
+  .featured-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .fc-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+  .fc-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .fc-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+  .fc-cta {
+    display: inline-block; margin-top: 0.8rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #000; font-size: 0.75rem; font-weight: 600;
+    padding: 0.45rem 1.1rem; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 2.5rem;
+    font-size: 0.72rem; color: var(--muted);
+    text-align: center; letter-spacing: 0.05em;
+    animation: floatIn 0.5s 0.5s ease both;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--accent); color: #fff;
+    padding: 0.6rem 1.4rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 500;
+    opacity: 0; transition: all 0.3s; z-index: 99; white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Delay escalonado */
+  .link-item:nth-child(1) { animation-delay: 0.3s; }
+  .link-item:nth-child(2) { animation-delay: 0.38s; }
+  .link-item:nth-child(3) { animation-delay: 0.46s; }
+  .link-item:nth-child(4) { animation-delay: 0.54s; }
+  .featured-card { animation-delay: 0.35s; }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="container">
+
+  <!-- Avatar -->
+  <div class="avatar-wrap">
+    <div class="avatar-ring">
+      <div class="avatar-inner">🎸</div>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="name">Sofía Reyes</div>
+  <div class="handle">@sofiareyesmusic</div>
+  <p class="bio">Cantautora indie · Santa Fe, Argentina · Música que cuenta historias</p>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-n">48K</div>
+      <div class="stat-l">Seguidores</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">12</div>
+      <div class="stat-l">Canciones</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">3</div>
+      <div class="stat-l">EPs</div>
+    </div>
+  </div>
+
+  <!-- Destacado -->
+  <div class="links">
+    <div class="featured-card" onclick="toast('¡Gracias por escuchar! 🎵')">
+      <div class="fc-label">✨ Nuevo single</div>
+      <div class="fc-title">"Lluvia de Julio" — ya disponible</div>
+      <div class="fc-desc">Mi canción más personal. Escúchala en todas las plataformas.</div>
+      <span class="fc-cta">Escuchar ahora →</span>
+    </div>
+
+    <div class="section-divider">Música</div>
+
+    <a class="link-item" onclick="toast('Abriendo Spotify...')">
+      <div class="link-icon" style="background:#1a1a1a; border:1px solid #2a2a2a;">🎵</div>
+      <div class="link-text">
+        <div class="link-title">Spotify</div>
+        <div class="link-sub">Seguime y escuchá mis playlists</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a class="link-item" onclick="toast('Abriendo YouTube...')">
+      <div class="link-icon" style="background:#1a0a0a; border:1px solid #2a1515;">▶</div>
+      <div class="link-text">
+        <div class="link-title">YouTube</div>
+        <div class="link-sub">Videos musicales y covers</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <div class="section-divider">Redes & Contacto</div>
+
+    <a class="link-item" onclick="toast('Abriendo Instagram...')">
+      <div class="link-icon" style="background:#1a0f1a; border:1px solid #2a1a2a;">📸</div>
+      <div class="link-text">
+        <div class="link-title">Instagram</div>
+        <div class="link-sub">El día a día y behind the scenes</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a class="link-item" onclick="toast('Copiando email...')">
+      <div class="link-icon" style="background:#0a0f1a; border:1px solid #151f2a;">✉</div>
+      <div class="link-text">
+        <div class="link-title">Contacto para shows</div>
+        <div class="link-sub">booking@sofiareyesmusic.com</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+  </div>
+
+  <div class="footer">hecho con ♥ · creado por tu nombre · fiverr.com/tu_usuario</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+
+</body>
+</html>

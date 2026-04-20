@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blade & Co. — Barbería</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #181818;
+    --border: #2a2a2a;
+    --gold: #c8a96e;
+    --gold-dim: #a07840;
+    --white: #f0ede8;
+    --muted: #888;
+    --red: #c0392b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 2.5rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  nav { display: flex; gap: 2rem; }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--white); }
+
+  .btn-reservar {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 0.55rem 1.3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-reservar:hover { background: #e0bf82; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,169,110,0.07) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px);
+    pointer-events: none;
+  }
+
+  .hero-content { max-width: 640px; position: relative; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold-dim);
+    padding: 0.3rem 0.9rem; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    opacity: 0; animation: fadeUp 0.6s 0.25s forwards;
+  }
+
+  h1 span { color: var(--gold); }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1rem; line-height: 1.7;
+    color: var(--muted); max-width: 420px;
+    opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .hero-ctas {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s 0.55s forwards;
+  }
+
+  .cta-primary {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .cta-primary:hover { background: #e0bf82; }
+
+  .cta-secondary {
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border); padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: border-color 0.2s, color 0.2s;
+  }
+  .cta-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    margin-top: 4rem; display: flex; gap: 3rem;
+    opacity: 0; animation: fadeUp 0.6s 0.7s forwards;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; color: var(--gold); letter-spacing: 0.05em;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* SERVICIOS */
+  .section { padding: 6rem 2.5rem; }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1; letter-spacing: 0.03em;
+    margin-bottom: 3rem;
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .servicio {
+    background: var(--dark);
+    padding: 2rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .servicio::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .servicio:hover { background: var(--card); }
+  .servicio:hover::after { width: 100%; }
+
+  .servicio-icon {
+    font-size: 1.5rem; margin-bottom: 1rem;
+    color: var(--gold);
+  }
+
+  .servicio-nombre {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .servicio-desc {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.6;
+  }
+
+  .servicio-precio {
+    margin-top: 1.2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--gold);
+  }
+
+  .servicio-precio span { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: var(--muted); }
+
+  /* RESERVA */
+  .reserva-section {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 6rem 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 720px) {
+    .reserva-section { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .hero-stats { gap: 2rem; }
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block; font-size: 0.72rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%; background: var(--card);
+    border: 1px solid var(--border); color: var(--white);
+    padding: 0.8rem 1rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none; appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--gold); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%; background: var(--gold); color: var(--black);
+    border: none; padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; margin-top: 0.5rem;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: #e0bf82; }
+
+  /* RESEÑAS */
+  .resenas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .resena {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+
+  .resena-texto { font-size: 0.88rem; line-height: 1.7; color: #ccc; }
+
+  .resena-autor {
+    margin-top: 1rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gold-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 500; color: var(--black);
+  }
+
+  .autor-nombre { font-size: 0.85rem; font-weight: 500; }
+  .autor-fecha { font-size: 0.72rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; color: var(--gold); letter-spacing: 0.15em;
+  }
+
+  .footer-info { font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+
+  .footer-social { display: flex; gap: 1rem; }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--gold); color: var(--black);
+    padding: 0.9rem 1.5rem; font-size: 0.85rem; font-weight: 500;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.3s; pointer-events: none; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Blade & Co.</div>
+  <nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#reserva">Reservar</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="btn-reservar" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar turno</button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Est. 2018 · Santa Fe, Argentina</div>
+    <h1>EL CORTE<br>QUE <span>DEFINE</span><br>TU ESTILO</h1>
+    <p class="hero-sub">Barbería premium en el corazón de la ciudad. Cortes clásicos y modernos, afeitado con navaja y tratamientos para barba.</p>
+    <div class="hero-ctas">
+      <button class="cta-primary" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar turno →</button>
+      <button class="cta-secondary" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div>
+        <div class="stat-num">1.2K</div>
+        <div class="stat-label">Clientes satisfechos</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Calificación</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="section-label">Lo que hacemos</div>
+  <div class="section-title">NUESTROS<br>SERVICIOS</div>
+  <div class="servicios-grid">
+    <div class="servicio">
+      <div class="servicio-icon">✂</div>
+      <div class="servicio-nombre">Corte Clásico</div>
+      <div class="servicio-desc">Tijera o máquina, el corte que siempre funciona. Incluye lavado y secado.</div>
+      <div class="servicio-precio">$3.500 <span>/ sesión</span></div>
+    </div>
+    <div class="servicio">
+      <div class="servicio-icon">🪒</div>
+      <div class="servicio-nombre">Afeitado con Navaja</div>
+      <div class="servicio-desc">Experiencia tradicional con espuma caliente, toalla y loción aftershave.</div>
+      <div class="servicio-precio">$2.800 <span>/ sesión</span></div>
+    </div>
+    <div class="servicio">
+      <div class="servicio-icon">🧔</div>
+      <div class="servicio-nombre">Corte + Barba</div>
+      <div class="servicio-desc">El combo completo. Corte de cabello y diseño de barba a medida.</div>
+      <div class="servicio-precio">$5.500 <span>/ sesión</span></div>
+    </div>
+    <div class="servicio">
+      <div class="servicio-icon">💆</div>
+      <div class="servicio-nombre">Tratamiento Capilar</div>
+      <div class="servicio-desc">Hidratación profunda, nutrición y masaje capilar relajante.</div>
+      <div class="servicio-precio">$4.200 <span>/ sesión</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reserva-section" id="reserva">
+  <div>
+    <div class="section-label">Agendá tu visita</div>
+    <div class="section-title">RESERVÁ<br>TU TURNO</div>
+    <p style="color:var(--muted); font-size:0.9rem; line-height:1.8; max-width:360px;">
+      Elegí el día y horario que mejor te queda. Te confirmamos por WhatsApp en menos de 1 hora.<br><br>
+      📍 San Martín 1240, Santo Tomé<br>
+      ⏰ Lun–Sáb 9:00 a 20:00
+    </p>
+  </div>
+  <div>
+    <div class="form-group">
+      <label>Tu nombre</label>
+      <input type="text" placeholder="Juan Pérez" id="nombre">
+    </div>
+    <div class="form-group">
+      <label>WhatsApp</label>
+      <input type="tel" placeholder="+54 9 342 000-0000" id="tel">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Servicio</label>
+        <select id="servicio">
+          <option>Corte clásico</option>
+          <option>Afeitado con navaja</option>
+          <option>Corte + Barba</option>
+          <option>Tratamiento capilar</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Día preferido</label>
+        <input type="date" id="fecha">
+      </div>
+    </div>
+    <button class="btn-submit" onclick="reservar()">Confirmar reserva →</button>
+  </div>
+</section>
+
+<section class="section" id="resenas">
+  <div class="section-label">Lo que dicen</div>
+  <div class="section-title">RESEÑAS</div>
+  <div class="resenas-grid">
+    <div class="resena">
+      <div class="stars">★★★★★</div>
+      <div class="resena-texto">"El mejor corte que tuve en años. El ambiente es increíble, y Marcos sabe exactamente lo que querés aunque no lo puedas describir."</div>
+      <div class="resena-autor">
+        <div class="avatar">RL</div>
+        <div>
+          <div class="autor-nombre">Rodrigo L.</div>
+          <div class="autor-fecha">Hace 2 semanas</div>
+        </div>
+      </div>
+    </div>
+    <div class="resena">
+      <div class="stars">★★★★★</div>
+      <div class="resena-texto">"El afeitado con navaja es una experiencia que no existe en ningún otro lado de la ciudad. Vale cada peso, sin duda."</div>
+      <div class="resena-autor">
+        <div class="avatar">FM</div>
+        <div>
+          <div class="autor-nombre">Federico M.</div>
+          <div class="autor-fecha">Hace 1 mes</div>
+        </div>
+      </div>
+    </div>
+    <div class="resena">
+      <div class="stars">★★★★★</div>
+      <div class="resena-texto">"Llevo 3 años yendo y nunca me fui decepcionado. El lugar siempre limpio, música buena y atención de primera."</div>
+      <div class="resena-autor">
+        <div class="avatar">DG</div>
+        <div>
+          <div class="autor-nombre">Diego G.</div>
+          <div class="autor-fecha">Hace 3 semanas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div>
+    <div class="footer-logo">Blade & Co.</div>
+    <div style="margin-top:0.3rem; font-size:0.72rem; color:var(--muted); letter-spacing:0.1em;">BARBERÍA PREMIUM</div>
+  </div>
+  <div class="footer-info">
+    San Martín 1240, Santo Tomé, Santa Fe<br>
+    contacto@bladeandco.com · +54 9 342 000-0000<br>
+    Lunes a Sábado · 9:00 – 20:00 hs
+  </div>
+  <div class="footer-social">
+    <a class="social-btn" href="#">ig</a>
+    <a class="social-btn" href="#">fb</a>
+    <a class="social-btn" href="#">wa</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓ Turno solicitado — te confirmamos por WhatsApp</div>
+
+<script>
+  function reservar() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const tel = document.getElementById('tel').value.trim();
+    if (!nombre || !tel) {
+      alert('Por favor completá tu nombre y WhatsApp.');
+      return;
+    }
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+    document.getElementById('nombre').value = '';
+    document.getElementById('tel').value = '';
+    document.getElementById('fecha').value = '';
+  }
+
+  // Fecha mínima = hoy
+  const hoy = new Date().toISOString().split('T')[0];
+  document.getElementById('fecha').min = hoy;
+  document.getElementById('fecha').value = hoy;
+</script>
+
+</body>
+</html>
